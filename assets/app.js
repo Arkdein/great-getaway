@@ -15,7 +15,7 @@
   ];
   var KIND = { see: "See", shop: "Shop", play: "Play", eat: "Eat", night: "Evening", move: "Getting there" };
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var HOLIDAY_START = new Date("2027-05-29T00:00:00+08:00");
+  var DEPART = new Date("2027-06-05T00:00:00+08:00");
 
   /* ---------- storage ---------- */
   var store = {
@@ -146,15 +146,15 @@
   function renderHome(main) {
     renderNav("home");
     var pick = store.get("pick", null);
-    var days = Math.ceil((HOLIDAY_START - new Date()) / 86400000);
+    var days = Math.ceil((DEPART - new Date()) / 86400000);
 
     var board = h("section", { class: "board", "aria-labelledby": "board-title" });
     board.appendChild(h("div", { class: "board-head" }, [
       h("div", null, [
         h("h1", { id: "board-title", text: "Four getaways. One pick." }),
-        h("p", { class: "board-sub", text: "A week in the June 2027 holidays, planned four ways. Tap a destination to see every day, hotel and meal." })
+        h("p", { class: "board-sub", text: "A week in the June 2027 holidays, leaving on or after 5 June, planned four ways. Tap a destination to see every day, hotel and meal." })
       ]),
-      h("div", { class: "board-clock" }, days > 0 ? [h("strong", { text: String(days) }), "days until the holidays start"] : [h("strong", { text: "Now" }), "The holidays are here"])
+      h("div", { class: "board-clock" }, days > 0 ? [h("strong", { text: String(days) }), "days until we can fly (5 June)"] : [h("strong", { text: "Go" }), "Time to fly"])
     ]));
     board.appendChild(h("div", { class: "board-legend", "aria-hidden": "true" }, [
       h("span", { class: "hide-m", text: "Code" }), h("span", { text: "Destination" }), h("span", { class: "hide-m", text: "Suggested dates" }),
