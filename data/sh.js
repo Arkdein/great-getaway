@@ -19,7 +19,7 @@ window.TRIPS.push({
   "boardName": "Shanghai",
   "weather": "Warm, roughly 22 to 28°C. Showers become likelier as June goes on; the plum rains usually arrive mid-month.",
   "entry": "Singapore passports are visa-free for up to 30 days under the mutual visa exemption.",
-  "money": "Set up Alipay and WeChat Pay with a foreign card before leaving; cash and cards are a back-up only. Google and WhatsApp need roaming data (local SIMs block them).",
+  "money": "Link a YouTrip (or other no-FX-fee) card inside Alipay and WeChat Pay before leaving; tapping the card itself only works at big hotels and malls. Payments over ¥200 carry a 3% app fee, so prepay hotels and Disney in Singapore. Carry some cash as back-up. Google and WhatsApp need roaming data (local SIMs block them).",
   "base": "Stay near People's Square or East Nanjing Road for the metro, then one night at Shanghai Disney Resort.",
   "fit": {
     "malls": 5,
@@ -658,7 +658,7 @@ window.TRIPS.push({
     ]
   },
   "bookAhead": [
-    "Alipay and WeChat Pay set up with a foreign card",
+    "Alipay and WeChat Pay verified with passport, YouTrip card linked to both",
     "Shanghai Disneyland tickets for Tue 8 June (passport real-name; dates release on a rolling basis)",
     "Disney hotel night (Enchanted Star or Toy Story Hotel)",
     "Mr & Mrs Bund reservation",
