@@ -19,7 +19,7 @@ window.TRIPS.push({
   "boardName": "Hong Kong",
   "weather": "Hot and humid, roughly 27 to 31°C. June is one of the wettest months and typhoon season has started, so keep indoor back-ups (every day below has them).",
   "entry": "Singapore passports are visa-free for a short visit.",
-  "money": "Hong Kong dollars. Octopus card or contactless cards almost everywhere.",
+  "money": "Hong Kong dollars. Tap YouTrip (or any no-FX-fee card) almost everywhere. For MTR, buses and ferries, add an Octopus to your iPhone through the Octopus for Tourists app and top it up with YouTrip, choosing HKD. Alipay and WeChat Pay are not needed.",
   "base": "Two bases work: Tsim Sha Tsui (Kowloon side, harbour views, K11 and Harbour City) or Wan Chai and Causeway Bay (Day 1 malls, easy buses to Stanley).",
   "fit": {
     "malls": 5,
