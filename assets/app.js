@@ -342,12 +342,23 @@
     if (map) { map.remove(); map = null; }
     var hasMap = typeof L !== "undefined";
     if (hasMap) {
-      map = L.map(mapEl, { scrollWheelZoom: false, attributionControl: true });
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        maxZoom: 19, subdomains: "abcd",
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      var first = t.days[0].items.filter(function (x) { return x.ll; })[0];
+      map = L.map(mapEl, { scrollWheelZoom: false, attributionControl: true, tap: false }).setView(first ? first.ll : [0, 0], 13);
+      var osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+      var tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        maxZoom: 19, subdomains: "abcd", attribution: osm + ' &copy; <a href="https://carto.com/attributions">CARTO</a>'
       }).addTo(map);
+      var tileErrors = 0, switched = false;
+      tiles.on("tileerror", function () {
+        if (switched || ++tileErrors < 3) return;
+        switched = true; map.removeLayer(tiles);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: osm }).addTo(map);
+      });
       layer = L.layerGroup().addTo(map);
+      var refit = function () { if (map) map.invalidateSize(); };
+      window.addEventListener("resize", refit);
+      window.addEventListener("load", refit);
+      if ("ResizeObserver" in window) new ResizeObserver(refit).observe(mapEl);
     } else {
       mapEl.textContent = "The map could not load. Check the connection and refresh.";
     }
@@ -405,10 +416,13 @@
         }
       });
       col.appendChild(ol);
+      var gm = d.items.filter(function (x) { return x.ll; }).map(function (x) { return x.ll.join(","); });
+      if (gm.length > 1) col.appendChild(h("p", { class: "daylink" }, [h("a", { href: "https://www.google.com/maps/dir/" + gm.slice(0, 10).join("/"), target: "_blank", rel: "noopener", text: "Open this day's route in Google Maps" })]));
       if (map) {
         var pts = d.items.filter(function (x) { return x.ll; }).map(function (x) { return x.ll; });
         if (pts.length > 1) L.polyline(pts, { color: t.color, weight: 3, opacity: .55, dashArray: "6 8" }).addTo(layer);
-        setTimeout(function () { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 15 }); }, 30);
+        var fit = function () { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 15 }); };
+        fit(); setTimeout(fit, 250);
       }
       applyFilter();
     }

@@ -167,7 +167,8 @@ table.compare { border-collapse: collapse; width: 100%; min-width: 760px; font-s
 
 .plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 @media (max-width: 900px) { .plan { grid-template-columns: 1fr; } }
-.map { height: 560px; border-radius: var(--r-lg); border: 1px solid var(--line); position: sticky; top: 16px; z-index: 0; }
+.daylink { margin-top: 14px; font-weight: 700; font-size: 15px; }
+.map { min-height: 340px; background: #DCE4EF; height: 560px; border-radius: var(--r-lg); border: 1px solid var(--line); position: sticky; top: 16px; z-index: 0; }
 @media (max-width: 900px) { .map { position: relative; height: 340px; order: -1; } }
 
 .day-title { margin-bottom: 4px; }
