@@ -30,4 +30,4 @@ The fit scores in `fit` and the planning numbers in `budget` drive the board ran
 
 The site is plain static HTML, CSS and JavaScript with no build step. In GitHub Pages, deploy from the `main` branch, root folder.
 
-Photos load live from the Wikipedia API, and the maps use Leaflet with CARTO/OpenStreetMap tiles.
+Photos load live from the Wikipedia API, and the maps use Leaflet with OpenStreetMap tiles.

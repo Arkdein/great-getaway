@@ -344,16 +344,10 @@
     if (hasMap) {
       var first = t.days[0].items.filter(function (x) { return x.ll; })[0];
       map = L.map(mapEl, { scrollWheelZoom: false, attributionControl: true, tap: false }).setView(first ? first.ll : [0, 0], 13);
-      var osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-      var tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        maxZoom: 19, subdomains: "abcd", attribution: osm + ' &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      // CARTO raster tiles now need an API key (keyless requests get a watermark), so use OpenStreetMap's own tiles.
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
-      var tileErrors = 0, switched = false;
-      tiles.on("tileerror", function () {
-        if (switched || ++tileErrors < 3) return;
-        switched = true; map.removeLayer(tiles);
-        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: osm }).addTo(map);
-      });
       layer = L.layerGroup().addTo(map);
       var refit = function () { if (map) map.invalidateSize(); };
       window.addEventListener("resize", refit);
